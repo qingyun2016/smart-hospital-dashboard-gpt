@@ -1,0 +1,23 @@
+.hospital-bg{animation:building-glow 5s ease-in-out infinite}
+.topbar:before{animation:header-sweep 7s ease-in-out infinite}
+.hospital-model{animation:model-float 4.5s ease-in-out infinite}
+.node{animation:node-arrive .7s both}
+.node:after{animation:node-pulse 3.8s ease-in-out infinite}
+.node-a{animation-delay:.15s}.node-b{animation-delay:.45s}.node-c{animation-delay:.75s}.node-d{animation-delay:1.05s}.node-e{animation-delay:1.35s}
+.alert{animation:alert-in .55s both}
+.alert:nth-child(2){animation-delay:.12s}.alert:nth-child(3){animation-delay:.24s}.alert:nth-child(4){animation-delay:.36s}
+.alert .high{animation:high-alert 2.8s ease-in-out infinite}
+.login-enter-active,.login-leave-active{transition:opacity .45s ease}
+.login-enter-active .login-card,.login-leave-active .login-card{transition:transform .45s ease,opacity .45s ease}
+.login-enter-from,.login-leave-to{opacity:0}
+.login-enter-from .login-card,.login-leave-to .login-card{transform:translate(-50%,calc(-50% + 14px));opacity:0}
+.actions button{transition:filter .18s ease,transform .18s ease}
+.actions button:active{transform:scale(.94);filter:brightness(1.25)}
+@keyframes header-sweep{0%,100%{opacity:.35;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.7)}}
+@keyframes building-glow{0%,100%{opacity:.27;filter:drop-shadow(0 0 5px #087bc6)}50%{opacity:.38;filter:drop-shadow(0 0 13px #11bfff)}}
+@keyframes model-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes node-pulse{0%,100%{box-shadow:0 0 6px #00aaff,inset 0 0 5px #008cdb}50%{box-shadow:0 0 15px #00c8ff,inset 0 0 12px #008cdb}}
+@keyframes node-arrive{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@keyframes alert-in{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+@keyframes high-alert{0%,100%{filter:brightness(.94)}50%{filter:brightness(1.22)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}

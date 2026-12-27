@@ -1,0 +1,18 @@
+{
+  "name": "smart-hospital-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@vitejs/plugin-vue": "latest",
+    "echarts": "^5.6.0",
+    "vite": "latest",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {}
+}
