@@ -9,6 +9,7 @@ use([LineChart, BarChart, PieChart, GridComponent, TooltipComponent, LegendCompo
 
 const props = defineProps({ option: { type: Object, required: true }, flow: { type: Array, default: () => [] } })
 const host = ref(null)
+const wrapper = ref(null)
 const size = ref({ width: 0, height: 0 })
 let chart
 let observer
@@ -41,13 +42,14 @@ onMounted(() => {
     size.value = { width: entry.contentRect.width, height: entry.contentRect.height }
     chart?.resize()
   })
-  observer.observe(host.value)
+  observer.observe(wrapper.value)
 })
 watch(() => props.option, (value) => chart?.setOption(value, true), { deep: true })
 onBeforeUnmount(() => { observer?.disconnect(); chart?.dispose() })
 </script>
 <template>
-  <div ref="host" class="chart-host">
+  <div ref="wrapper" class="chart-host">
+    <div ref="host" class="chart-canvas" />
     <svg v-if="flowPaths.length" class="water-flow" :viewBox="`0 0 ${size.width} ${size.height}`" preserveAspectRatio="none" aria-hidden="true">
       <g v-for="(path,index) in flowPaths" :key="index">
         <path :d="path.d" class="water-glow" :stroke="path.color" />
