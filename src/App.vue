@@ -46,11 +46,14 @@ const orbitalNodes = [
   { name:'门诊综合楼', metric:'门诊人次', value:'3286' }, { name:'手术中心', metric:'台手术', value:'68' },
 ]
 const rotation = ref(0)
-const orbitalPoses = computed(() => orbitalNodes.map((node,index) => {
+const orbitalPoses = computed(() => {
+  const frontIndex = ((1 - Math.round(rotation.value / 90)) % orbitalNodes.length + orbitalNodes.length) % orbitalNodes.length
+  return orbitalNodes.map((node,index) => {
   const angle = (rotation.value + index * 90) * Math.PI / 180
   const depth = (Math.sin(angle) + 1) / 2
-  return { ...node, left:`${50 + Math.cos(angle) * 39}%`, top:`${59 + Math.sin(angle) * 28}%`, scale:(.72 + depth * .5).toFixed(3), opacity:(.58 + depth * .42).toFixed(2), zIndex:Math.round(2 + depth * 8), front:depth > .94 }
-}))
+    return { ...node, left:`${50 + Math.cos(angle) * 39}%`, top:`${59 + Math.sin(angle) * 28}%`, scale:(.72 + depth * .5).toFixed(3), opacity:(.58 + depth * .42).toFixed(2), zIndex:Math.round(2 + depth * 8), front:index === frontIndex }
+  })
+})
 let wave = 0
 const liveTimer = setInterval(() => {
   wave += 1
